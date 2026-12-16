@@ -96,7 +96,7 @@ $("avatar").innerHTML = CONFIG.avatar.image
 
 const waUrl = "https://wa.me/" + CONFIG.whatsapp.number + "?text=" + encodeURIComponent(CONFIG.whatsapp.message);
 const buttons = [
-  { type:"a", href: waUrl,         color:"#1fa855", icon:"W", title:"Pedir no WhatsApp", sub:"Encomendas e bolos sob medida" },
+  { type:"a", href: waUrl,         color  :"#1fa855", icon:"W", title:"Pedir no WhatsApp", sub:"Faça sua encomenda" },
   { type:"a", href: CONFIG.ifood,  color:"#ea1d2c", icon:"i", logo: "images/ifood.jpg",  title:"Pedir no iFood",    sub:"Entrega rápida" },
   { type:"a", href: CONFIG.food99, color:"#d99100", icon:"99", logo: "images/99Food.png", title:"Pedir na 99Food",  sub:"Entrega rápida" },
   { type:"button", main:true, id:"open-gallery", color: CONFIG.brandColor, icon:"★", title:"Ver nossos doces", sub:"Fotos do cardápio" }
