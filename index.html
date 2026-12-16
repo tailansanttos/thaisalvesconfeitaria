@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Encanto · Confeitaria</title>
+<meta name="claude:search" content="Página de links para confeitaria, no estilo Linktree, pensada para celular. Tem botões para pedir no WhatsApp, iFood e 99Food e uma galeria com fotos dos doces. Todo o conteúdo e as cores ficam em um bloco de configuração no topo do código, para reaproveitar como template em outras lojas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+--bg:#eef3fb; --ink:#14284b; --card:#ffffff; --muted:#5a6b8c; --line:#d5e0f2; --brand:#16305c;  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;min-height:100vh}
+main{max-width:440px;margin:0 auto;padding:44px 20px 48px;text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:48px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(120,50,50,.12);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+h1{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:2.1rem;line-height:1.1;margin:0 0 8px;color:var(--brand)}
+.tag{margin:0 auto 28px;color:var(--muted);max-width:30ch;line-height:1.5}
+.links{display:grid;gap:12px}
+.btn{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:1rem;text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(120,50,50,.08);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(120,50,50,.14)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.main small{color:rgba(255,255,255,.85)}
+.ico{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;color:#fff}
+.ico.logo{overflow:hidden}
+.ico.logo img{width:100%;height:100%;object-fit:contain}.btn small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:1px}
+.foot{margin-top:32px;font-size:.8rem;color:var(--muted)}
+dialog{border:0;padding:0;width:min(520px,100%);max-height:88vh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(40,12,12,.55)}
+.sheet{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet-head h2{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:1.4rem;margin:0;color:var(--brand)}
+.close{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:40px;height:40px;font-size:1.2rem;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.ph{aspect-ratio:1;display:grid;place-items:center;font-size:56px}
+.item img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.item figcaption{padding:8px 10px;font-size:.9rem;font-weight:500}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar" id="avatar"></div>
+  <h1 id="name"></h1>
+  <p class="tag" id="tagline"></p>
+  <nav class="links" id="links"></nav>
+  <p class="foot" id="foot"></p>
+</main>
+
+<dialog id="gallery" aria-labelledby="gtitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="gtitle">Nossos doces</h2><button class="close" id="close" aria-label="Fechar">×</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</dialog>
+
+<script>
+/* ============ CONFIGURAÇÃO: edite só este bloco para cada loja ============ */
+const CONFIG = {
+  name: "Thaís Alves Confeitaria",
+  tagline: "Doces que conquistam no primeiro pedaço",
+  avatar: { emoji: "🧁", image: "images/Logo.jpg" },          // image: URL ou base64 do logo (opcional)
+  brandColor: "#16305c",
+  whatsapp: { number: "5571986401113", message: "Oi! Vi o link de vocês e queria fazer um pedido 🧁" },
+  ifood: "https://www.ifood.com.br/delivery/salvador-ba/thais-alves-confeitaria-e-doceria-sao-marcos/92de618c-8001-428f-a355-1af375409c76",         // cole o link da loja no iFood
+  food99: "https://99app.com/99food/salvador/thais-alves-confeitaria-gourmet/5764610513129178711/",           // cole o link da loja na 99Food
+  gallery: {
+    title: "Nossos doces",
+    items: [                                   // img: URL da foto. Sem img, mostra o emoji.
+      { label: "Copo Kinder bueno 400ml", emoji: "🍫", img: "images/Copo kinder.png" },
+      { label: "Mini baby duo com morango 150ml",       emoji: "🍓", img: "images/Mini baby Morango.png" },
+      { label: "Pavê ninho com nutella 250ml",            emoji: "🍫🌰", img: "images/Pavê ninho com nutella.png" },
+      { label: "Mini baby maracujá com chocolate 150ml",            emoji: "🥭", img: "images/Pavê maracujá.png" }
+    ]
+  },
+  footer: "Pedidos todos os dias, das 9h às 23h"
+};
+/* ========================================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.title = CONFIG.name + " · Pedidos";
+document.documentElement.style.setProperty("--brand", CONFIG.brandColor);
+$("name").textContent = CONFIG.name;
+$("tagline").textContent = CONFIG.tagline;
+$("foot").textContent = CONFIG.footer;
+$("avatar").innerHTML = CONFIG.avatar.image
+  ? `<img src="${esc(CONFIG.avatar.image)}" alt="Logo ${esc(CONFIG.name)}">`
+  : esc(CONFIG.avatar.emoji);
+
+const waUrl = "https://wa.me/" + CONFIG.whatsapp.number + "?text=" + encodeURIComponent(CONFIG.whatsapp.message);
+const buttons = [
+  { type:"a", href: waUrl,         color:"#1fa855", icon:"W", title:"Pedir no WhatsApp", sub:"Encomendas e bolos sob medida" },
+  { type:"a", href: CONFIG.ifood,  color:"#ea1d2c", icon:"i", logo: "images/ifood.jpg",  title:"Pedir no iFood",    sub:"Entrega rápida" },
+  { type:"a", href: CONFIG.food99, color:"#d99100", icon:"99", logo: "images/99Food.png", title:"Pedir na 99Food",  sub:"Entrega rápida" },
+  { type:"button", main:true, id:"open-gallery", color: CONFIG.brandColor, icon:"★", title:"Ver nossos doces", sub:"Fotos do cardápio" }
+];
+
+$("links").innerHTML = buttons.map(b => {
+  const cls = b.main ? "btn main" : "btn";
+  const ico = b.logo
+    ? `<span class="ico logo"><img src="${esc(b.logo)}" alt="" onerror="this.parentNode.style.background='${b.color}';this.replaceWith('${b.icon}')"></span>`
+    : `<span class="ico" style="background:${b.color}">${b.icon}</span>`;
+  const inner = `${ico}<span>${esc(b.title)}<small>${esc(b.sub)}</small></span>`;  return b.type === "a"
+    ? `<a class="${cls}" href="${esc(b.href)}" target="_blank" rel="noopener">${inner}</a>`
+    : `<button class="${cls}" id="${b.id}" type="button">${inner}</button>`;
+}).join("");
+
+$("gtitle").textContent = CONFIG.gallery.title;
+$("grid").innerHTML = CONFIG.gallery.items.map(i => `
+  <figure class="item">
+    ${i.img ? `<img src="${esc(i.img)}" alt="${esc(i.label)}" loading="lazy">`
+            : `<div class="ph" style="background:${CONFIG.brandColor}22" role="img" aria-label="${esc(i.label)}">${esc(i.emoji||"🍰")}</div>`}
+    <figcaption>${esc(i.label)}</figcaption>
+  </figure>`).join("");
+
+const dlg = $("gallery");
+$("open-gallery").addEventListener("click", () => dlg.showModal());
+$("close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
